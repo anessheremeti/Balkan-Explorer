@@ -16,6 +16,8 @@
     "resort_stay":"Resort Stay",
     "your budget":"Your Budget",
     "build_itinerary": "Build my itinerary",
+    "error_server_unreachable": "We couldn't reach our server. Check your connection and try again in a moment.",
+    "error_trip_failed": "We couldn't create your trip. Please try again.",
 
     "back_to_dashboard": "Back to Dashboard",
     "settings_title": "App Settings",

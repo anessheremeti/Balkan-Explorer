@@ -44,6 +44,9 @@ export const migrateGuestTrips = async (authenticatedUserId: string): Promise<vo
   }
 };
 
+/** The server could not be reached at all (offline, down or blocked). */
+export class NetworkError extends Error {}
+
 /**
  * ✅ FAST ENDPOINT: Returns in ~1-2 seconds, generates in background
  */
@@ -59,10 +62,15 @@ const submitServiceWithItineraryFast = async (tripData: TripData) => {
         userId,   // null when guest — server handles appropriately
         guestId,  // always the localStorage value
       }),
+    }).catch((err) => {
+      // fetch only rejects when no usable response arrived; its own message
+      // ("Failed to fetch") means nothing to visitors.
+      throw new NetworkError("Could not reach the server", { cause: err });
     });
 
     if (!response.ok) {
-      const error = await response.json();
+      // Error pages from the host may be HTML rather than JSON
+      const error = await response.json().catch(() => ({}));
       throw new Error(error.error || "Failed to create trip");
     }
 

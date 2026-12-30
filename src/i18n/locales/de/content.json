@@ -16,6 +16,8 @@
     "resort_stay": "Resort-Aufenthalt",
     "your budget": "Ihr Budget",
     "build_itinerary": "Meine Route erstellen",
+    "error_server_unreachable": "Unser Server ist gerade nicht erreichbar. Prüfe deine Verbindung und versuche es gleich noch einmal.",
+    "error_trip_failed": "Deine Reise konnte nicht erstellt werden. Bitte versuche es erneut.",
 
     "back_to_dashboard": "Zurück zum Dashboard",
     "settings_title": "App-Einstellungen",
