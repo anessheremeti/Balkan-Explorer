@@ -28,6 +28,7 @@ import {
   LOCATION_INPUT_REGEX,
   type TripFormErrors,
 } from "../../validations/tripFormValidation";
+import { NetworkError, submitServiceWithItineraryFast } from "../../hooks/submitService";
 import HomeSections from "./home/HomeSections";
 import type { RouteIdea } from "./home/homeContent";
 
@@ -178,8 +179,6 @@ const Mainpage: React.FC<MainpageProps> = ({ onTripCreated }) => {
         currency,
       };
 
-      const { submitServiceWithItineraryFast } =
-        await import("../../hooks/submitService");
       const result = await submitServiceWithItineraryFast(formData);
       sessionStorage.setItem("iterinary", JSON.stringify(formData));
       if (result?.trip?.id) {
@@ -191,7 +190,10 @@ const Mainpage: React.FC<MainpageProps> = ({ onTripCreated }) => {
     } catch (error) {
       console.error("Submission failed:", error);
       setErrors({
-        destination: (error as Error).message || "Failed to create trip",
+        form:
+          error instanceof NetworkError
+            ? t("error_server_unreachable")
+            : (error as Error).message || t("error_trip_failed"),
       });
     } finally {
       setLoading(false);
@@ -520,6 +522,19 @@ const Mainpage: React.FC<MainpageProps> = ({ onTripCreated }) => {
                   <p className="text-red-500 text-xs">{errors.budget_total}</p>
                 )}
               </div>
+
+              {errors.form && (
+                <p
+                  role="alert"
+                  className={`rounded-xl border px-4 py-3 text-sm ${
+                    isDark
+                      ? "border-red-900 bg-red-950 text-red-200"
+                      : "border-red-200 bg-red-50 text-red-700"
+                  }`}
+                >
+                  {errors.form}
+                </p>
+              )}
 
               {/* SUBMIT */}
               <button

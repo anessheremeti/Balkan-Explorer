@@ -24,6 +24,8 @@ export interface TripFormErrors {
   starting_date?: string;
   returning_date?: string;
   budget_total?: string;
+  /** The request itself failed; not tied to any one field. */
+  form?: string;
 }
 
 // ─── Location normalisation & fuzzy matching ─────────────────────────────────

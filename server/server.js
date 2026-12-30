@@ -18,6 +18,7 @@ import { assembleItinerary, assembleMultiCityItinerary } from './lib/itinerary-a
 import { generateAIThemes, deterministicThemes, aiModelHealth } from './lib/ai-themes.js';
 import { resolvePhotosForDays }                   from './lib/photos.js';
 import { enrichOpenTripMapDetails }               from './lib/enrich-places.js';
+import { buildCorsOptions }                       from './lib/cors-options.js';
 import { mapWithConcurrency }                     from './lib/concurrency.js';
 import { geocodeCity }                            from './lib/providers/nominatim.js';
 import { sendInquiryEmail }                       from './lib/email.js';
@@ -41,28 +42,10 @@ if (missing.length) {
 const app = express();
 // 4 MB limit: deal photos travel as base64 in the admin create-deal request
 app.use(express.json({ limit: '4mb' }));
-// FRONTEND_URL may hold several comma-separated origins, e.g. the custom domain
-// plus the old *.netlify.app one while a domain switch is in progress.
-const FRONTEND_ORIGINS = (process.env.FRONTEND_URL ?? 'http://localhost:5173')
-  .split(',')
-  .map(s => s.trim().replace(/\/$/, ''))
-  .filter(Boolean);
-const IS_PROD = process.env.NODE_ENV === 'production';
-
-app.use(cors({
-  origin: (origin, callback) => {
-    // No origin = same-origin request or curl — always allow.
-    if (!origin) return callback(null, true);
-    // Production: only the configured FRONTEND_URL origins are accepted.
-    if (IS_PROD) {
-      const allowed = FRONTEND_ORIGINS.includes(origin);
-      return callback(allowed ? null : new Error('Not allowed by CORS'), allowed);
-    }
-    // Development: allow any localhost port (5173, 5174, 5175 … Vite auto-bumps when port is busy).
-    const isLocalhost = /^https?:\/\/localhost:\d+$/.test(origin);
-    callback(isLocalhost ? null : new Error('Not allowed by CORS'), isLocalhost);
-  },
-}));
+app.use(cors(buildCorsOptions({
+  frontendUrl: process.env.FRONTEND_URL,
+  isProd:      process.env.NODE_ENV === 'production',
+})));
 
 const supabase = createClient(SUPABASE_URL, SUPABASE_KEY);
 

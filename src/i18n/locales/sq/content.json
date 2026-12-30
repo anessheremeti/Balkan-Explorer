@@ -16,6 +16,8 @@
     "resort_stay": "Qëndrim në Resort",
     "your budget": "Buxheti juaj",
     "build_itinerary": "Ndërto itinerarin tim",
+    "error_server_unreachable": "Nuk u lidhëm dot me serverin. Kontrollo internetin dhe provo përsëri pas pak.",
+    "error_trip_failed": "Udhëtimi nuk u krijua. Të lutem provo përsëri.",
 
     "back_to_dashboard": "Kthehu te Paneli",
     "settings_title": "Cilësimet e Aplikacionit",
